@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Visitor for You... 🧸</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="teady.mp3" type="audio/mpeg">
+    </audio>
+
+    <main id="app">
+        
+        <div id="screen-1" class="screen active">
+            <h1 class="bounce">Knock Knock! 🚪</h1>
+            <img src="gif1.gif" class="main-gif" alt="Knocking">
+            <p>Someone special is waiting outside...</p>
+            <button onclick="startGame()">Open Door</button>
+        </div>
+
+        <div id="screen-2" class="screen hidden">
+            <h2>It's Mr. Teddy! 🧸</h2>
+            <img src="gif2.gif" class="main-gif" alt="Walking">
+            <p>He is traveling from the <b>Cloud ☁️</b> to your <b>Heart ❤️</b>.</p>
+            <p class="small-text">Calculating distance...</p>
+            <div class="loading-bar"><div class="fill"></div></div>
+            <button onclick="nextStep(2)">Cheer Him On! 👏</button>
+        </div>
+
+        <div id="screen-3" class="screen hidden dark-overlay">
+            <h2 class="scared-text">It's too dark! 🌑</h2>
+            <img src="gif4.gif" class="main-gif" alt="Scared">
+            <p>Teddy is scared of the dark!</p>
+            <p>He needs your brightness to see the path.</p>
+            <button onclick="turnOnLights()">💡 Turn On Light</button>
+        </div>
+
+        <div id="screen-4" class="screen hidden">
+            <h2>Phew! Safe now. ☀️</h2>
+            <img src="gif3.gif" class="main-gif" alt="Hungry">
+            <p>But wait... his tummy is grumbling.</p>
+            <p>Walking this far takes a lot of energy!</p>
+            <button onclick="feedTeddy()">Give Honey Jar 🍯</button>
+        </div>
+
+        <div id="screen-5" class="screen hidden">
+            <h2>Oh no! He tripped! 🤕</h2>
+            <img src="gif2.gif" class="main-gif fallen" alt="Tripped">
+            <p>He was running too fast to see you.</p>
+            <p>Quick! Give him a magic kiss to heal it.</p>
+            <button onclick="kissBooBoo()">😘 Kiss the Boo-Boo</button>
+            <div id="hearts-container"></div>
+        </div>
+
+        <div id="screen-6" class="screen hidden">
+            <h2>Almost there! 🏁</h2>
+            <img src="gif4.gif" class="main-gif" alt="Waiting for Hug">
+            <p>His "Cuddle Battery" is critically low!</p>
+            <p>Tap fast to recharge him with hugs!</p>
+            
+            <div class="meter-box">
+                <div id="hug-bar"></div>
+            </div>
+            
+            <button id="hug-btn" onclick="fillHug()">SEND HUG 🤗</button>
+        </div>
+
+        <div id="screen-7" class="screen hidden">
+            <canvas id="confetti-canvas"></canvas>
+            
+            <h1 class="glow">Happy Teddy Day! 🧸</h1>
+            <img src="gif5.gif" class="celebrate-gif" alt="Dancing">
+            
+            <div class="message-box">
+                <p>You are my favorite teddy bear in the whole world. The only thing I want is to hold you at night and cuddle with you till morning like we did in GGN. Missing those hugs 👉👈</p>
+            </div>
+
+            <div class="photo-grid">
+                <img src="image1.jpg" class="photo p1">
+                <img src="image2.jpg" class="photo p2">
+                <img src="image3.jpg" class="photo p3">
+                <img src="image4.jpg" class="photo p4">
+            </div>
+
+            <p class="footer">Now... where is my real hug? 🥺</p>
+        </div>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+/* RESET & FONTS */
+:root {
+    --pink: #ffdae0;
+    --dark-pink: #ff8fa3;
+    --brown: #8d6e63;
+    --gold: #ffd700;
+}
+
+body {
+    margin: 0; padding: 0;
+    min-height: 100vh;
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(135deg, #fff0f3, #ffe3e3);
+    color: var(--brown);
+    display: flex; justify-content: center; align-items: center;
+    overflow-x: hidden;
+}
+
+#app {
+    width: 90%; max-width: 400px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(255, 143, 163, 0.3);
+    border: 3px solid #fff;
+    transition: background 0.5s;
+}
+
+h1, h2 { font-family: 'Fredoka One', cursive; color: var(--dark-pink); }
+
+/* IMAGES */
+.main-gif { width: 180px; height: 180px; object-fit: contain; margin: 10px 0; border-radius: 15px; }
+.celebrate-gif { width: 140px; }
+
+/* BUTTONS */
+button {
+    background: var(--dark-pink);
+    color: white; border: none;
+    padding: 12px 25px; font-size: 1.1rem;
+    border-radius: 30px; font-weight: bold;
+    cursor: pointer; margin-top: 15px;
+    box-shadow: 0 5px 0 #d6687d;
+    transition: all 0.2s;
+}
+button:active { transform: translateY(4px); box-shadow: none; }
+
+/* UTILS */
+.hidden { display: none; }
+.active { animation: fadeIn 0.8s ease; }
+@keyframes fadeIn { from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
+.bounce { animation: bounce 2s infinite; }
+@keyframes bounce { 0%, 100% {transform:translateY(0);} 50% {transform:translateY(-10px);} }
+
+/* STEP 2: LOADING */
+.loading-bar { width: 100%; height: 10px; background: #eee; border-radius: 10px; margin: 10px 0; overflow: hidden; }
+.fill { height: 100%; width: 0%; background: var(--dark-pink); transition: width 2s; }
+
+/* STEP 3: DARKNESS */
+.dark-overlay { background: #2c3e50 !important; color: white !important; }
+.scared-text { color: #f1c40f; }
+
+/* STEP 5: FALLEN TEDDY */
+.fallen { transform: rotate(90deg); transition: transform 0.5s; }
+.healed { transform: rotate(0deg) scale(1.1); }
+
+/* STEP 6: HUG METER */
+.meter-box { width: 100%; height: 25px; background: #eee; border-radius: 20px; overflow: hidden; border: 2px solid var(--brown); margin-top: 10px;}
+#hug-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #ff9a9e, #fecfef); transition: width 0.1s; }
+
+/* STEP 7: PHOTOS */
+.photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+.photo { width: 100%; border-radius: 10px; border: 3px solid white; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+.p1 { transform: rotate(-5deg); }
+.p2 { transform: rotate(5deg); }
+.p3 { transform: rotate(3deg); }
+.p4 { transform: rotate(-3deg); }
+
+/* FLOATING HEARTS ANIMATION */
+.heart-float { position: absolute; color: red; font-size: 2rem; animation: floatUp 1s ease-out forwards; }
+@keyframes floatUp { to { transform: translateY(-100px); opacity: 0; } }
